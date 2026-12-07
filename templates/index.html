@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChimalSport | Plataforma Deportiva</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="encabezado">
+    <a class="logo" href="#" onclick="mostrar('inicio')">
+        CHIMAL<span>SPORT</span>
+    </a>
+
+    <nav class="menu">
+        <a href="/eventos"><button>Eventos</button></a>
+        <a href="/galeria"><button>Galeria</button></a>
+        <a href="/info"><button>Informacion</button></a>
+        <a href="/inscripciones"><button>Inscripciones</button></a>
+        <a href="/instalaciones"><button>instalaciones</button></a>
+        <a href="/noticias"><button>Noticias</button></a>
+        <a href="/resultados"><button>Resultados</button></a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- INTERFAZ 1: INICIO -->
+    <section id="inicio" class="pagina activa">
+        <div class="portada">
+            <div class="portada-contenido">
+                <span class="etiqueta">BIENVENIDO A CHIMALSPORT</span>
+                <h1>El deporte nos une,<br>
+                    <span>los límites los pones tú.</span>
+                </h1>
+                <p>
+                    Descubre eventos, participa en competencias
+                    y forma parte de nuestra comunidad deportiva.
+                </p>
+                <a href="/eventos">
+                <button class="boton">
+                    Explorar eventos
+                </button>
+                </a>
+                <a href="/inscripciones">
+                <button class="boton secundario">
+                    Inscribirme
+                </button>
+                </a>
+            </div>
+        </div>
+
+        <div class="contenido">
+            <h2>Bienvenido a nuestra comunidad</h2>
+            <p>Un espacio para aprender, competir y disfrutar del deporte.</p>
+
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <h3>Eventos</h3>
+                    <p>Conoce nuestras próximas actividades.</p>
+                    <a href="/eventos">
+                    <button>Ver eventos</button>
+                    </a>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Inscripciones</h3>
+                    <p>Regístrate para participar.</p>
+                    <a href="/inscripciones">
+                    <button>Registrarme</button>
+                    </a>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Galería</h3>
+                    <p>Conoce nuestras actividades deportivas.</p>
+                    <a href="/galeria">
+                    <button>Ver galería</button>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

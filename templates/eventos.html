@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <style>
+body{
+            background-image: url("/static/fondo.jpg");
+            min-height: 100vh;
+        }
+.encabezado {
+    background: #102b3a;
+    min-height: 75px;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+    align-items: center;
+}
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.logo span {
+    color: #32d69a;
+}
+/* TÍTULOS */
+
+.titulo-pagina {
+    text-align: center;
+    padding: 75px 15px 45px;
+}
+
+.titulo-pagina span {
+    color: #159b70;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo-pagina h1 {
+    font-size: 38px;
+    margin: 15px 0;
+    color: white;
+}
+
+.titulo-pagina p {
+    color: #637482;
+}
+
+/* estilo eventos */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta {
+    background: #7ec7b0;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+}
+
+.categoria {
+    display: inline-block;
+    background: #fff0e3;
+    color: #159b70;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tarjeta h3 {
+    margin: 18px 0;
+    color: #14213a;
+}
+
+.tarjeta p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.datos-evento {
+    margin: 20px 0;
+    color: #596579;
+}
+
+.enlace {
+    color: #159b70;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    </style>
+    <body>
+<header class="encabezado">
+    <a href="/" class="logo">
+        CHIMAL<span>SPORT</span>
+    </a>
+    <img src="/static/logo1.png" style="width: 100px; height: 100px; ">
+</header>
+<!-- INTERFAZ 2: EVENTOS -->
+    <section id="eventos" class="pagina activa">
+        <div class="titulo-pagina">
+            <span>COMPETENCIAS Y ACTIVIDADES</span>
+            <h1>Próximos eventos</h1>
+            <p>Descubre las actividades disponibles.</p>
+        </div>
+
+        <div class="tarjetas">
+
+                {% for evento in eventos %}
+
+                <article class="tarjeta">
+
+                    <span class="categoria">
+                        {{ evento.categoria }}
+                    </span>
+
+                    <h3>{{ evento.nombre }}</h3>
+
+                    <p>{{ evento.descripcion }}</p>
+
+                    <div class="datos-evento">
+                        <p>📅 {{ evento.fecha }}</p>
+                        <p>🕒 {{ evento.hora }}</p>
+                    </div>
+
+                    <a href="/inscripciones" class="enlace">
+                        Inscribirme →
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </section>
+    </body>
+</html>

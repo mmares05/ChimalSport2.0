@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+       <style>
+        .fondoimg{
+            background-image: url("/static/fondo.jpg");
+        }
+    </style>
+     <link rel="stylesheet" href="/static/css/style.css">
+    <body class="fondoimg">
+         <header class="encabezado">
+    <a href="/" class="logo">
+        CHIMAL<span>SPORT</span>
+    </a>
+    <img src="/static/logo1.png" style="width: 100px; height: 100px; ">
+</header>
+<!-- INTERFAZ 6: INSCRIPCIONES -->
+
+    <section id="registro" class="pagina">
+        <div class="titulo-pagina">
+            <span>FORMA PARTE DE CIMALSPORT</span>
+            <h1>Inscripción deportiva</h1>
+            <p>Completa tus datos para participar.</p>
+        </div>
+
+        <div class="formulario-contenedor">
+
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                    <div class="mensaje {{ categoria }}">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('inscripcion') }}" method="POST">
+
+                <label>Nombre completo</label>
+                <input type="text" name="nombre"
+                    placeholder="Escribe tu nombre" required>
+
+                <label>Correo electrónico</label>
+                <input type="email" name="correo"
+                    placeholder="ejemplo@correo.com" required>
+
+                <label>Teléfono</label>
+                <input type="tel" name="telefono"
+                    placeholder="Número telefónico" required>
+
+                <label>Selecciona tu deporte</label>
+                <select name="deporte" required>
+                    <option value="">Selecciona un deporte</option>
+                    <option>Fútbol</option>
+                    <option>Básquetbol</option>
+                    <option>Atletismo</option>
+                    <option>Voleibol</option>
+                    <option>Otro</option>
+                </select>
+
+                <button type="button" class="boton ancho", onclick="registroCompleto()">
+                    Enviar inscripción
+                </button>
+            </form>
+        </div>
+    </section>
+        <script>
+            function registroCompleto(){
+                alert("Registro Completo");
+                window.location.href = "/";
+            }
+        </script>
+    </body>
+</html>

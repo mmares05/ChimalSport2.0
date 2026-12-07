@@ -1,0 +1,394 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f8;
+    color: #172b38;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* ENCABEZADO */
+
+.encabezado {
+    background: #102b3a;
+    min-height: 75px;
+    padding: 18px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #32d69a;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu button {
+    border: none;
+    color: white;
+    background: transparent;
+    padding: 10px;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.menu button:hover {
+    background: #1caa7b;
+}
+
+
+/* CONTROL DE INTERFACES */
+
+.pagina {
+    display: block;
+    min-height: 75vh;
+    animation: aparecer .45s ease;
+}
+
+.pagina.activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* PORTADA CON FONDO ANIMADO */
+
+.portada {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    color: white;
+
+    background:
+        linear-gradient(90deg, #071d2de8, #071d2d55),
+        url("../img/fondo-estadio.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    animation: movimientoFondo 22s ease-in-out infinite alternate;
+}
+
+@keyframes movimientoFondo {
+    from {
+        background-position: center center;
+    }
+    to {
+        background-position: 65% center;
+    }
+}
+
+.portada-contenido {
+    max-width: 700px;
+}
+
+.etiqueta {
+    color: #32d69a;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.portada h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    margin: 22px 0;
+    line-height: 1.15;
+}
+
+.portada h1 span {
+    color: #32d69a;
+}
+
+.portada p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+
+/* BOTONES */
+
+.boton,
+.tarjeta button {
+    background: #19a979;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 14px 23px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.boton:hover,
+.tarjeta button:hover {
+    background: #117b59;
+    transform: translateY(-3px);
+}
+
+.secundario {
+    background: transparent;
+    border: 2px solid rgb(255, 255, 255);
+    margin-left: 10px;
+}
+
+.secundario:hover {
+    background: white;
+    color: #102b3a;
+}
+
+.ancho {
+    width: 100%;
+}
+
+
+/* TÍTULOS */
+
+.titulo-pagina {
+    text-align: center;
+    padding: 75px 15px 45px;
+}
+
+.titulo-pagina span {
+    color: #159b70;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo-pagina h1 {
+    font-size: 38px;
+    margin: 15px 0;
+    color: white;
+}
+
+.titulo-pagina p {
+    color: #637482;
+}
+
+.contenido {
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.contenido > h2 {
+    margin-bottom: 15px;
+}
+
+
+/* TARJETAS */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    padding: 20px 7%;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 13px;
+    padding: 27px;
+    box-shadow: 0 5px 22px #102b3a12;
+    border: 1px solid #e8eeee;
+    transition: .3s;
+    text-align: left;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #102b3a20;
+}
+
+.tarjeta h3 {
+    color: #102b3a;
+    margin: 15px 0;
+    font-size: 21px;
+}
+
+.tarjeta p {
+    color: #61717c;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.tarjeta button {
+    margin-top: 12px;
+}
+
+
+/* FORMULARIO */
+
+.formulario-contenedor {
+    max-width: 650px;
+    margin: 0 auto 70px;
+    background: white;
+    padding: 38px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #102b3a15;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+form input,
+form select {
+    padding: 14px;
+    border: 1px solid #d4dfe2;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    width: 100%;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #19a979;
+    box-shadow: 0 0 0 3px #19a97920;
+}
+
+
+/* GALERÍA */
+
+.galeria {
+    padding: 20px 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #0002;
+    transition: .3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.03);
+}
+
+
+/* MENSAJES */
+
+.mensaje {
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+}
+
+.success {
+    background: #d8f5e5;
+    color: #176b3c;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #a52323;
+}
+
+.aviso {
+    margin: 30px 0;
+    color: #637482;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #102b3a;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+}
+
+footer h2 {
+    color: #32d69a;
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 750px) {
+
+    .encabezado {
+        justify-content: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .portada {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .portada h1 {
+        font-size: 37px;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 29px;
+    }
+
+    .formulario-contenedor {
+        margin: 0 15px 50px;
+        padding: 24px;
+    }
+}
